@@ -18,16 +18,16 @@ from __future__ import annotations
 import asyncio
 
 import pytest
-from pydantic import Field
-
 from orbit_ai import AIToolCall
-from orbit_ai_agents import ToolDispatchError, ToolDispatcher, ToolInput, ToolRegistry
 from orbit_ai_security import (
     AllowListToolAuthorizer,
     SecurityDecision,
     ToolAuthorizationRequest,
     ToolGrant,
 )
+from pydantic import Field
+
+from orbit_ai_agents import ToolDispatcher, ToolDispatchError, ToolInput, ToolRegistry
 
 
 class LookupInput(ToolInput):
