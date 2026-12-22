@@ -19,9 +19,8 @@ from collections.abc import Sequence
 from enum import StrEnum
 from typing import Annotated, Protocol, runtime_checkable
 
-from pydantic import BaseModel, ConfigDict, Field
-
 from orbit_ai import AIMessage, AIToolDefinition
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class AgentContext(BaseModel):

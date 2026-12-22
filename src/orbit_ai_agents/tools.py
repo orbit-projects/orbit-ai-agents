@@ -19,8 +19,6 @@ import json
 from collections.abc import Awaitable, Callable
 from typing import Any, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter, ValidationError
-
 from orbit_ai import AIToolCall, AIToolDefinition
 from orbit_ai_security import (
     DenyAllToolAuthorizer,
@@ -30,6 +28,7 @@ from orbit_ai_security import (
     ToolAuthorizer,
     TrustBoundary,
 )
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter, ValidationError
 
 
 class ToolInput(BaseModel):
