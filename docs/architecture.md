@@ -6,6 +6,18 @@ Define agent inputs and outputs, tool registration and authorization hooks, cont
 
 This repository owns the named boundary above. It depends on `orbit-ai` for shared AI contracts when needed and must not copy those contracts into a private parallel namespace. Provider-specific behavior, credentials, transport details, and vendor error translation belong in provider adapters.
 
+The initial implementation includes `AgentContext`, `AgentRunResult`, `Agent`, and `AgentMemory`
+contracts, plus `ToolInput`, `ToolRegistry`, and `ToolDispatcher`. A tool's input model must derive
+from `ToolInput`, which is strict and forbids extra fields. Dispatch checks argument size, asks the
+`orbit-ai-security` policy, validates arguments, invokes the async handler, and bounds the JSON
+result. If no policy is supplied, `DenyAllToolAuthorizer` blocks execution. `REQUIRE_REVIEW` also
+blocks execution; the application owns the human approval flow.
+
+The package does not provide an autonomous model/tool loop, durable memory, provider client, or
+application identity system. Those choices remain explicit application composition. Tool output
+is untrusted data and must be filtered or redacted before it is sent to a model or exposed to a
+user.
+
 ## Contract principles
 
 - Use typed, validated Pydantic v2 models at public data boundaries where validation is required.

@@ -12,7 +12,7 @@ See [the architecture guide](docs/architecture.md) for ownership, contracts, sec
 
 ## Status
 
-This repository is in pre-alpha development. The README and architecture guide define the intended boundary; they do not claim that every listed capability is implemented. Release notes and tests identify the behavior that is available in each version.
+This repository is in pre-alpha development. The initial implementation defines bounded agent-turn and memory protocols plus a typed tool registry and dispatcher. Tool arguments are size-bounded, authorized through `orbit-ai-security`, and validated by strict Pydantic models before an async handler runs. With no policy configured, dispatch denies every call. No model client, persistent memory backend, or autonomous loop is bundled.
 
 ## Installation
 

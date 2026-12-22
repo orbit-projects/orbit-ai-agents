@@ -7,7 +7,7 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 Use Python 3.11 through 3.14. From the workspace root, install the sibling contracts package and this package's development tools:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-agents[dev]'
+python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
 ```
 
 Then run from this repository:
