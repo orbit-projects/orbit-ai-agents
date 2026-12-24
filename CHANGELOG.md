@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-agents` are documented here.
 
 ### Added
 
+- Added a local authorized tool-dispatch example without implying a bundled agent loop.
 - Established the initial repository boundary and development policy.
 - Added bounded agent context/result contracts and application-owned memory protocols.
 - Added strict typed tool registration and size-bounded, authorization-first async dispatch.

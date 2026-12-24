@@ -23,6 +23,55 @@ root, install the local contracts and development package with:
 python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
 ```
 
+## Local authorized tool dispatch
+
+The package provides tool registration and dispatch, not a model client or autonomous loop. This
+example registers one strict local handler and allows only one actor/tool pair:
+
+```python
+import asyncio
+
+from orbit_ai import AIToolCall
+from orbit_ai_agents import ToolDispatcher, ToolInput, ToolRegistry
+from orbit_ai_security import AllowListToolAuthorizer, ToolGrant
+from pydantic import Field
+
+
+class LookupInput(ToolInput):
+    order_id: str = Field(min_length=1, max_length=64)
+
+
+async def lookup_order(arguments: LookupInput) -> object:
+    return {"status": "found", "order_id": arguments.order_id}
+
+
+async def main() -> None:
+    registry = ToolRegistry()
+    registry.register(
+        name="lookup_order",
+        description="Read one order by identifier.",
+        input_model=LookupInput,
+        handler=lookup_order,
+    )
+    authorizer = AllowListToolAuthorizer(
+        [ToolGrant(actor_id="operator-1", tool_name="lookup_order")],
+        policy_id="local-example",
+    )
+    dispatcher = ToolDispatcher(registry, authorizer=authorizer)
+    result = await dispatcher.dispatch(
+        AIToolCall(call_id="call-1", name="lookup_order", arguments={"order_id": "order-123"}),
+        actor_id="operator-1",
+        session_id="session-1",
+    )
+    print(result.output_json)
+
+
+asyncio.run(main())
+```
+
+An omitted authorizer denies all dispatches. This example exercises only the local dispatcher; it
+does not connect a model, persist memory, or implement an autonomous agent loop.
+
 ## Development
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. The [development and release
