@@ -4,7 +4,9 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 
 ## Development
 
-Use Python 3.11 through 3.14. From the workspace root, install the sibling contracts package and this package's development tools:
+Follow the [development and release guide](docs/development.md) for supported Python versions,
+quality gates, dispatch security expectations, and release evidence. From the workspace root,
+install the sibling contracts package and this package's development tools:
 
 ```bash
 python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
@@ -16,7 +18,9 @@ Then run from this repository:
 python -m pytest
 python -m ruff check src tests
 python -m ruff format --check src tests
+python -m mypy
 python -m build
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Default tests must use deterministic fakes and local clients. Tests that need credentials, external providers, large model downloads, or paid services must be opt-in and documented.

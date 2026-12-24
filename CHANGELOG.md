@@ -9,3 +9,5 @@ All notable changes to `orbit-ai-agents` are documented here.
 - Established the initial repository boundary and development policy.
 - Added bounded agent context/result contracts and application-owned memory protocols.
 - Added strict typed tool registration and size-bounded, authorization-first async dispatch.
+- Corrected the unpublished package installation instructions and added development/release gates
+  for tool-dispatch security contracts.

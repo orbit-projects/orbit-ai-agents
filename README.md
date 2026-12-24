@@ -16,11 +16,19 @@ This repository is in pre-alpha development. The initial implementation defines 
 
 ## Installation
 
-The package is published independently and targets Python 3.11 through 3.14. Installation instructions will be finalized with the first published pre-release. Until then, use an editable checkout in a local Orbit workspace.
+The package has not been published and targets Python 3.11 through 3.14. From an Orbit workspace
+root, install the local contracts and development package with:
+
+```bash
+python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
+```
 
 ## Development
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. Use deterministic local tests by default. Provider calls, model downloads, paid APIs, and external services must remain opt-in.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. The [development and release
+guide](docs/development.md) lists quality gates and dispatch security requirements. Use deterministic
+local tests by default. Provider calls, model downloads, paid APIs, and external services must
+remain opt-in.
 
 ## Security and license
 
