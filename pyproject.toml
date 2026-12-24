@@ -26,9 +26,9 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/pranavmanglik/orbit-ai-agents"
-Issues = "https://github.com/pranavmanglik/orbit-ai-agents/issues"
-Documentation = "https://github.com/pranavmanglik/orbit-ai-agents/tree/main/docs"
+Source = "https://github.com/orbit-projects/orbit-ai-agents"
+Issues = "https://github.com/orbit-projects/orbit-ai-agents/issues"
+Documentation = "https://github.com/orbit-projects/orbit-ai-agents/tree/main/docs"
 
 [project.optional-dependencies]
 dev = [
