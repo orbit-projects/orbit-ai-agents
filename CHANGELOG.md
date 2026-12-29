@@ -6,6 +6,8 @@ All notable changes to `orbit-ai-agents` are documented here.
 
 ### Changed
 
+- Remove workspace-specific sibling checkout commands and registry status wording from the README
+  and development guides.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
 
 ### Added

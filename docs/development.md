@@ -6,11 +6,11 @@ Read [the architecture guide](architecture.md) before changing public behavior.
 
 ## Local setup
 
-The package supports CPython 3.11 through 3.14. From the workspace root, install its local contract
-dependencies and development tools:
+The package supports CPython 3.11 through 3.14. From this repository, install the development tools
+and the dependencies declared in package metadata:
 
 ```bash
-python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Run the same checks as CI from the repository root:
