@@ -5,11 +5,11 @@ Read the [project overview](README.md) and [architecture guide](docs/architectur
 ## Development
 
 Follow the [development and release guide](docs/development.md) for supported Python versions,
-quality gates, dispatch security expectations, and release evidence. From the workspace root,
-install the sibling contracts package and this package's development tools:
+quality gates, dispatch security expectations, and release evidence. From this repository, install
+the development tools:
 
 ```bash
-python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Then run from this repository:

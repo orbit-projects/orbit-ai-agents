@@ -16,11 +16,11 @@ This repository is in pre-alpha development. The initial implementation defines 
 
 ## Installation
 
-The package has not been published and targets Python 3.11 through 3.14. From an Orbit workspace
-root, install the local contracts and development package with:
+The package supports Python 3.11 through 3.14. Install it with its development extra in an
+environment where its declared Orbit dependencies are available:
 
 ```bash
-python -m pip install -e ./orbit-ai -e ./orbit-ai-security -e './orbit-ai-agents[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 ## Local authorized tool dispatch
