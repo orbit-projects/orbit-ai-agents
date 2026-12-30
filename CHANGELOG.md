@@ -6,6 +6,8 @@ All notable changes to `orbit-ai-agents` are documented here.
 
 ### Changed
 
+- Align the tool result model's maximum serialized length with the dispatcher's supported output
+  limit so valid larger configured results can be returned.
 - Remove workspace-specific sibling checkout commands and registry status wording from the README
   and development guides.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.

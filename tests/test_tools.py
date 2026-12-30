@@ -180,3 +180,35 @@ def test_input_size_is_bounded_before_authorization() -> None:
             )
         )
     assert authorizer_calls == []
+
+
+def test_dispatch_accepts_configured_output_above_default_result_limit() -> None:
+    class EmptyInput(ToolInput):
+        pass
+
+    async def respond(arguments: EmptyInput) -> object:
+        del arguments
+        return "x" * 262_145
+
+    registry = ToolRegistry()
+    registry.register(
+        name="large_result",
+        description="Return a bounded text result.",
+        input_model=EmptyInput,
+        handler=respond,
+    )
+    authorizer = AllowListToolAuthorizer(
+        [ToolGrant(actor_id="operator-1", tool_name="large_result")],
+        policy_id="large-result-v1",
+    )
+    dispatcher = ToolDispatcher(registry, authorizer=authorizer, max_output_bytes=300_000)
+
+    result = asyncio.run(
+        dispatcher.dispatch(
+            AIToolCall(call_id="call-1", name="large_result", arguments={}),
+            actor_id="operator-1",
+            session_id="session-1",
+        )
+    )
+
+    assert len(result.output_json) == 262_147

@@ -44,7 +44,7 @@ class ToolCallResult(BaseModel):
 
     call_id: str = Field(min_length=1, max_length=256)
     tool_name: str = Field(min_length=1, max_length=64)
-    output_json: str = Field(min_length=1, max_length=262_144, repr=False)
+    output_json: str = Field(min_length=1, max_length=4_194_304, repr=False)
 
 
 class ToolDispatchError(Exception):
